@@ -9,7 +9,7 @@ export default function login ({ navigation }) {
         style={{ width: 380, height: 320,resizeMode: 'contain'}}
       />
       <Text style={styles.textogrande}>Ótimo dia!</Text>
-      <Text style={styles.textopequeno}>como deseja acessar?</Text>
+      <Text style={styles.textopequeno}>Como deseja acessar?</Text>
       <TouchableOpacity
         style={styles.botao1}
         onPress={() => navigation.navigate('acesso')}

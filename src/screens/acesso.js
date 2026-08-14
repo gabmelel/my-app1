@@ -1,11 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, TouchableOpacity} from 'react-native';
+import { setEnabled } from 'react-native/Libraries/Performance/Systrace';
 
 
 export default function acesso ({ navigation }) {
   return (
     <View style={styles.acesso}>
+
     <View>
+    <TouchableOpacity
+    onPress={() => navigation.navigate('login')}
+    >
+
+    <Image
+    
+          source={require('../images/seta.png')}
+          style={styles.seta}
+        />
+    </TouchableOpacity>
       <Text style={styles.textoacesso}>Acesse</Text>
       <Text style={styles.subtitulo}>com E-mail e senha</Text>
       <Text>E-mail</Text>
@@ -21,8 +33,13 @@ export default function acesso ({ navigation }) {
       />
     </View>
     <View style={styles.ViewBotoes}>
-      <Text style={styles.lembrar}>lembrar senha</Text>
-      <Text style={styles.esqueci}>Esqueci minha senha</Text>
+    <TouchableOpacity
+         style={styles.botaosenha}
+         onPress={() => navigation.navigate('cadastro')}
+       >
+       </TouchableOpacity>
+      <Text style={styles.lembrar}>Lembrar senha</Text>
+      <Text style={styles.esqueci}>Esqueci minha senha</Text>\
     </View>  
     <View style={styles.ViewBotoes}>
       <TouchableOpacity
@@ -38,7 +55,9 @@ export default function acesso ({ navigation }) {
       </TouchableOpacity>
     </View>
     <View style={styles.continue}>
-      <Text>Ou continue com</Text>
+      <View style={styles.linha}></View>
+        <Text>Ou continue com</Text>
+      <View style={styles.linha}></View>
     </View>
     <View style={styles.ViewBotoes}>
       <Image
@@ -101,6 +120,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
   },
+  botaosenha: {
+    width: 15,
+    height: 15,
+    backgroundColor: '#fffff',
+    borderWidth: 1,
+    borderColor: '#14c871',
+    marginBottom: 15,
+    marginRight: 5
+  },
   botaocadastro: {
     width: 170,
     height: 50,
@@ -116,6 +144,7 @@ const styles = StyleSheet.create({
     color: '#ffff',
   },
   continue: {
+    flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 30,
@@ -125,5 +154,18 @@ const styles = StyleSheet.create({
      width: 50,
      height: 50,
      margin:20
-}
+  },
+  seta: {
+    width: 35,
+    height: 35,
+    margin:2
+ },
+  linha: {
+    marginLeft: 5,
+    marginRight: 5,
+    flex: 1,
+    height: 1,
+    backgroundColor: '#000'
+  },
+  
 });

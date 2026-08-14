@@ -6,20 +6,31 @@ export default function cadastro ({ navigation }) {
   return (
     <View style={styles.cadastro}>
     <View>
+    <TouchableOpacity
+    onPress={() => navigation.navigate('acesso')}
+    >
+
+    <Image
+    
+          source={require('../images/seta.png')}
+          style={styles.seta}
+        />
+    </TouchableOpacity>
+
       <Text style={styles.textoacesso}>Cadastre-se</Text>
-      <Text style={styles.subtitulo}>informe seu E-mail e crie uma senha</Text>
+      <Text style={styles.subtitulo}>Informe seu E-mail e crie uma senha</Text>
       <Text>E-mail</Text>
       <TextInput
       style={styles.input}
       placeholder="Digite seu E-mail"
       />
-      <Text>crie uma senha</Text>
+      <Text>Crie uma senha</Text>
       <TextInput
       style={styles.input}
       placeholder="Digite sua senha"
       secureTextEntry
       />
-      <Text>repita a senha</Text>
+      <Text>Repita a senha</Text>
       <TextInput
       style={styles.input}
       placeholder="Digite sua senha"
@@ -36,7 +47,9 @@ export default function cadastro ({ navigation }) {
 
     </View>
     <View style={styles.continue}>
-      <Text>Ou continue com</Text>
+      <View style={styles.linha}></View>
+        <Text>Ou continue com</Text>
+      <View style={styles.linha}></View>
     </View>
     <View style={styles.ViewBotoes}>
       <Image
@@ -115,14 +128,27 @@ const styles = StyleSheet.create({
     color: '#ffff',
   },
   continue: {
+    flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 30,
-    padding: 0
+    padding: 20
   },
   logos: {
     margin: 10,
      width: 50,
      height: 50,
-}
+  },
+  linha: {
+    marginLeft: 5,
+    marginRight: 5,
+    flex: 1,
+    height: 1,
+    backgroundColor: '#000'
+  },
+  seta: {
+    width: 35,
+    height: 35,
+    margin:2
+ },
 });
